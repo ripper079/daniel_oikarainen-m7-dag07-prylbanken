@@ -1,15 +1,14 @@
 // Steg 2 · Komponenten visar listan och skickar HANDLINGAR uppåt. Den ändrar inget själv.
-import type { Lan, LanAction } from "../types.ts";
 import { MAX_DAGAR, MIN_DAGAR, totalSumma } from "../utils/lanReducer.ts";
 import { formatPris } from "../utils/format.ts";
 import Card from "./Card.tsx";
 import Button from "./Button.tsx";
+import { useLan } from '../context/LanContext.tsx'
 
 export default function Lanelista() {
   // Steg 4 · Inga props längre: listan och dispatch kommer från context.
   // UPPGIFT: byt de två raderna nedan mot: const { lan, dispatch } = useLan();
-  const lan: Lan[] = [];
-  const dispatch = (action: LanAction) => void action;
+  const { lan, dispatch } = useLan();
 
   if (lan.length === 0) {
     return (
