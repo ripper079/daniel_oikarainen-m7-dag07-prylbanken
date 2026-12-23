@@ -11,16 +11,14 @@ import Card from "./components/Card.tsx";
 import Laddar from "./components/Laddar.tsx";
 import Felmeddelande from "./components/Felmeddelande.tsx";
 import Lanelista from "./components/Lanelista.tsx";
-import { hamtaPrylar } from "./api/prylar.ts";
 import { toggleFavorit } from "./utils/favoriter.ts";
 import { filtreraPrylar, tomtFilter } from "./utils/filter.ts";
-import type { Filter as FilterTyp, Hamtning } from "./types.ts";
+import type { Filter as FilterTyp } from "./types.ts";
 import { useLocalStorage } from "./hooks/useLocalStorage.ts";
 import { usePrylar } from "./hooks/usePrylar.ts";
 import { LanProvider } from "./context/LanContext.tsx";
 
 export default function App() {
-  //const [favoriter, setFavoriter] = useState<number[]>([]);
   const [favoriter, setFavoriter] = useLocalStorage<number[]>("favoriter", []);
   const [filter, setFilter] = useState<FilterTyp>(tomtFilter);  
 
